@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jacket Maintenance NPT Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 12px;
+      color: #333;
+    }
+    .app-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .header-title {
+      text-align: center;
+      color: #1a365d;
+      margin-top: 0;
+      margin-bottom: 4px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .subtitle {
+      text-align: center;
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 13px;
+      color: #2d3748;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #3182ce;
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .row .form-group {
+      flex: 1;
+    }
+    button.submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2b6cb0, #2c5282);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 108, 176, 0.3);
+      transition: transform 0.1s ease;
+    }
+    button.submit-btn:active {
+      transform: scale(0.98);
+    }
+    .status-msg {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 12px;
+      display: none;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .success { background: #c6f6d5; color: #22543d; display: block; }
+    .error { background: #fed7d7; color: #742a2a; display: block; }
+  </style>
+</head>
+<body>
+
+<div class="app-card">
+  <h2 class="header-title">Jacket Maintenance Tracking</h2>
+  <div class="subtitle">Jacquard NPT & Shift Management</div>
+
+  <form id="nptForm">
+    <div class="row">
+      <div class="form-group">
+        <label>তারিখ (Date)</label>
+        <input type="date" id="date" required>
+      </div>
+      <div class="form-group">
+        <label>শিফট (Shift)</label>
+        <select id="shift" required>
+          <option value="A Shift">A Shift</option>
+          <option value="B Shift">B Shift</option>
+          <option value="General Shift">General Shift</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>টেকনিশিয়ান নেম (Tech Name)</label>
+        <input type="text" id="techName" placeholder="নাম লিখুন" required>
+      </div>
+      <div class="form-group">
+        <label>মেশিন নম্বর (Mc No)</label>
+        <input type="text" id="mcNo" placeholder="মেশিন নং" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>গেজ (Gauge)</label>
+        <select id="gauge" required>
+          <option value="3G">3G</option>
+          <option value="5G">5G</option>
+          <option value="7G">7G</option>
+          <option value="12G">12G</option>
+          <option value="14G">14G</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>বায়ার (Buyer)</label>
+        <input type="text" id="buyer" placeholder="বায়ারের নাম" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>স্টাইল (Style)</label>
+      <input type="text" id="style" placeholder="স্টাইল নং" required>
+    </div>
+
+    <div class="form-group">
+      <label>প্রবলেম ক্যাটাগরি (Problem Category)</label>
+      <select id="category" required>
+        <option value="Mechanical Problem">Mechanical Problem</option>
+        <option value="Electrical Problem">Electrical Problem</option>
+        <option value="Needle & Selector Problem">Needle & Selector Problem</option>
+        <option value="Yarn / Feeder Problem">Yarn / Feeder Problem</option>
+        <option value="Software / Pattern Issue">Software / Pattern Issue</option>
+        <option value="Quality / Fabric Defect">Quality / Fabric Defect</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>সমস্যার বিবরণ (Problem Description)</label>
+      <textarea id="problem" rows="2" placeholder="প্রবলেম ক্রাইটেরিয়া বিস্তারিত লিখুন..."></textarea>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>স্টার্ট টাইম</label>
+        <input type="time" id="startTime" required>
+      </div>
+      <div class="form-group">
+        <label>ইনফর্ম টাইম</label>
+        <input type="time" id="informTime" required>
+      </div>
+      <div class="form-group">
+        <label>সলিউশন টাইম</label>
+        <input type="time" id="solveTime" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>অ্যাকশন প্ল্যান (Action Plan)</label>
+      <input type="text" id="actionPlan" placeholder="কী অ্যাকশন নেওয়া হয়েছে">
+    </div>
+
+    <div class="form-group">
+      <label>স্ট্যাটাস (Status)</label>
+      <select id="status" required>
+        <option value="Solved">Solved</option>
+        <option value="Pending">Pending</option>
+        <option value="Under Observation">Under Observation</option>
+      </select>
+    </div>
+
+    <button type="button" class="submit-btn" onclick="submitData()">Submit NPT Data</button>
+  </form>
+
+  <div id="statusMsg" class="status-msg"></div>
+</div>
+
+<script>
+  document.getElementById('date').valueAsDate = new Date();
+
+  function submitData() {
+    const statusMsg = document.getElementById('statusMsg');
+    statusMsg.className = 'status-msg';
+    statusMsg.innerText = 'ডাটা সেভ হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন';
+    statusMsg.style.display = 'block';
+
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbw_iMcfntWcYyDPCZHKw-pTmDHSxe5knS_mXaBsx9agZ1p9ApC3xaji8sfVjJVLBVju/exec';
+
+    const formData = {
+      date: document.getElementById('date').value,
+      shift: document.getElementById('shift').value,
+      techName: document.getElementById('techName').value,
+      mcNo: document.getElementById('mcNo').value,
+      gauge: document.getElementById('gauge').value,
+      buyer: document.getElementById('buyer').value,
+      style: document.getElementById('style').value,
+      category: document.getElementById('category').value,
+      problem: document.getElementById('problem').value,
+      startTime: document.getElementById('startTime').value,
+      informTime: document.getElementById('informTime').value,
+      solveTime: document.getElementById('solveTime').value,
+      actionPlan: document.getElementById('actionPlan').value,
+      status: document.getElementById('status').value
+    };
+
+    fetch(scriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    })
+    .then(() => {
+      statusMsg.className = 'status-msg success';
+      statusMsg.innerText = 'সফলভাবে ডাটা গুগল শিটে ইনপুট হয়েছে!';
+      document.getElementById('nptForm').reset();
+      document.getElementById('date').valueAsDate = new Date();
+    })
+    .catch(error => {
+      statusMsg.className = 'status-msg error';
+      statusMsg.innerText = 'ডাটা পাঠাতে সমস্যা হয়েছে! অনুগ্রহ করে আবার চেষ্টা করুন।';
+    });
+  }
+</script>
+
+</body>
+</html>
